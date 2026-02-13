@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Freight Transportation Charges Calculator</title>
+</head>
+<body>
+    <h1>Freight Transportation Charges Calculator</h1>
+    <form id="calculator">
+        <label for="weight">Weight (in kg):</label>
+        <input type="number" id="weight" name="weight" required>
+        <br>
+        <label for="distance">Distance (in km):</label>
+        <input type="number" id="distance" name="distance" required>
+        <br>
+        <button type="submit">Calculate</button>
+    </form>
+    <h2 id="result"></h2>
+
+    <script>
+        document.getElementById('calculator').onsubmit = function(e) {
+            e.preventDefault();
+            const weight = parseFloat(document.getElementById('weight').value);
+            const distance = parseFloat(document.getElementById('distance').value);
+            // Assume a rate of $2 per kg and $0.5 per km
+            const rate = 2;
+            const distanceRate = 0.5;
+            const total = (weight * rate) + (distance * distanceRate);
+            document.getElementById('result').innerText = `Total Charges: $${total.toFixed(2)}`;
+        };
+    </script>
+</body>
+</html>
